@@ -75,10 +75,6 @@ def validate(model, loader, criterion, device):
 
 
 def main():
-    label_map_path = cfg["paths"]["label_map"]
-        with open(label_map_path, "r", encoding="utf-8") as f:
-            label_map = json.load(f)
-        num_classes = len(label_map)
     
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", required=True, choices=["ann", "cnn", "resnet18"])
@@ -89,6 +85,11 @@ def main():
 
     with open("configs/config.yaml", "r", encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
+    label_map_path = cfg["paths"]["label_map"]
+    with open(label_map_path, "r", encoding="utf-8") as f:
+        label_map = json.load(f)
+    num_classes = len(label_map)
+
 
     set_seed(cfg["seed"])
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
