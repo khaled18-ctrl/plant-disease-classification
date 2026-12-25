@@ -20,8 +20,16 @@ def set_seed(seed: int):
     torch.cuda.manual_seed_all(seed)
 
 
+
+def set_frozen_batchnorm_eval(model):
+    for m in model.modules():
+        if isinstance(m, nn.modules.batchnorm._BatchNorm):
+            if not any(p.requires_grad for p in m.parameters()):
+                m.eval()
+
 def train_one_epoch(model, loader, criterion, optimizer, device):
     model.train()
+    set_frozen_batchnorm_eval(model)
     running_loss = 0.0
     correct = 0
     total = 0
@@ -67,6 +75,11 @@ def validate(model, loader, criterion, device):
 
 
 def main():
+    label_map_path = cfg["paths"]["label_map"]
+        with open(label_map_path, "r", encoding="utf-8") as f:
+            label_map = json.load(f)
+        num_classes = len(label_map)
+    
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", required=True, choices=["ann", "cnn", "resnet18"])
     parser.add_argument("--epochs", type=int, default=None)
@@ -97,7 +110,7 @@ def main():
     model = build_model(
         model_name=args.model,
         image_size=cfg["image_size"],
-        num_classes=cfg["num_classes"],
+        num_classes=num_classes,
         freeze_backbone=freeze_backbone,
     ).to(device)
 
@@ -146,7 +159,7 @@ def main():
                     "model_name": args.model,
                     "model_state_dict": model.state_dict(),
                     "image_size": cfg["image_size"],
-                    "num_classes": cfg["num_classes"],
+                    "num_classes": num_classes,
                     "val_macro_f1": val_f1,
                 },
                 ckpt_path,
