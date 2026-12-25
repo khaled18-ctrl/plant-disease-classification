@@ -1,0 +1,105 @@
+{
+  "Pepper__bell___Bacterial_spot": {
+    "precision": 0.6331360946745562,
+    "recall": 0.7181208053691275,
+    "f1-score": 0.6729559748427673,
+    "support": 149.0
+  },
+  "Pepper__bell___healthy": {
+    "precision": 0.6057142857142858,
+    "recall": 0.9592760180995475,
+    "f1-score": 0.7425569176882661,
+    "support": 221.0
+  },
+  "Potato___Early_blight": {
+    "precision": 0.6391304347826087,
+    "recall": 0.98,
+    "f1-score": 0.7736842105263158,
+    "support": 150.0
+  },
+  "Potato___Late_blight": {
+    "precision": 0.8571428571428571,
+    "recall": 0.4,
+    "f1-score": 0.5454545454545454,
+    "support": 150.0
+  },
+  "Potato___healthy": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1-score": 0.0,
+    "support": 23.0
+  },
+  "Tomato_Bacterial_spot": {
+    "precision": 0.7080459770114943,
+    "recall": 0.9655172413793104,
+    "f1-score": 0.8169761273209549,
+    "support": 319.0
+  },
+  "Tomato_Early_blight": {
+    "precision": 0.7543859649122807,
+    "recall": 0.2866666666666667,
+    "f1-score": 0.41545893719806765,
+    "support": 150.0
+  },
+  "Tomato_Late_blight": {
+    "precision": 0.8674698795180723,
+    "recall": 0.5017421602787456,
+    "f1-score": 0.6357615894039735,
+    "support": 287.0
+  },
+  "Tomato_Leaf_Mold": {
+    "precision": 0.55,
+    "recall": 0.5384615384615384,
+    "f1-score": 0.5441696113074205,
+    "support": 143.0
+  },
+  "Tomato_Septoria_leaf_spot": {
+    "precision": 0.6416666666666667,
+    "recall": 0.5789473684210527,
+    "f1-score": 0.6086956521739131,
+    "support": 266.0
+  },
+  "Tomato_Spider_mites_Two_spotted_spider_mite": {
+    "precision": 0.6357142857142857,
+    "recall": 0.7063492063492064,
+    "f1-score": 0.6691729323308271,
+    "support": 252.0
+  },
+  "Tomato__Target_Spot": {
+    "precision": 0.9019607843137255,
+    "recall": 0.4380952380952381,
+    "f1-score": 0.5897435897435898,
+    "support": 210.0
+  },
+  "Tomato__Tomato_YellowLeaf__Curl_Virus": {
+    "precision": 0.8139963167587477,
+    "recall": 0.91701244813278,
+    "f1-score": 0.8624390243902439,
+    "support": 482.0
+  },
+  "Tomato__Tomato_mosaic_virus": {
+    "precision": 0.8166666666666667,
+    "recall": 0.875,
+    "f1-score": 0.8448275862068966,
+    "support": 56.0
+  },
+  "Tomato_healthy": {
+    "precision": 0.9173228346456693,
+    "recall": 0.9789915966386554,
+    "f1-score": 0.9471544715447154,
+    "support": 238.0
+  },
+  "accuracy": 0.725452196382429,
+  "macro avg": {
+    "precision": 0.6894902032347944,
+    "recall": 0.6562786858594579,
+    "f1-score": 0.6446034113421664,
+    "support": 3096.0
+  },
+  "weighted avg": {
+    "precision": 0.7415946500514589,
+    "recall": 0.725452196382429,
+    "f1-score": 0.7068087478397655,
+    "support": 3096.0
+  }
+}

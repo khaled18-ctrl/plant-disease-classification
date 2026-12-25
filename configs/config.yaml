@@ -1,0 +1,19 @@
+﻿seed: 42
+image_size: 224
+num_classes: 15
+batch_size: 32
+num_workers: 2
+
+paths:
+  raw_dir: data/raw
+  splits_dir: data/splits
+  checkpoints_dir: checkpoints
+  metrics_dir: outputs/metrics
+  plots_dir: outputs/plots
+  label_map: checkpoints/label_map.json
+
+training:
+  epochs: 15
+  lr: 0.001
+  weight_decay: 0.0001
+  patience: 4

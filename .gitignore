@@ -1,0 +1,11 @@
+﻿.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+data/
+checkpoints/*.pt
+checkpoints/*.pth
+checkpoints/*.ckpt
+*.log
+.DS_Store
