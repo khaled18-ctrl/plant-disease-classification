@@ -635,323 +635,156 @@ with tab3:
         """
     )
 
-st.markdown("""
-    <style id="baseweb-fix">
-        /* Selectboxes & Popovers (fix white-on-white bug) */
-        [data-baseweb="select"] > div,
-        [data-baseweb="select"] input,
-        [data-baseweb="select"] span,
-        div[role="listbox"],
-        ul[role="listbox"] li {
-            background-color: #132820 !important;
-            color: #f8fafc !important;
-            border-color: #34d39966 !important;
-        }
-        [data-baseweb="select"] svg {
-            fill: #a7f3d0 !important;
+st.markdown(
+    """
+    <style id="botanical-color-refresh">
+        /* Main canvas */
+        .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"], .main {
+            background: #f4f8f5 !important;
+            color: #18352a !important;
         }
 
-        /* Browse files button inside uploader */
-        [data-testid="stFileUploaderDropzone"] button {
-            background: #10b981 !important;
-            color: #05130d !important;
-            border: none !important;
-            font-weight: 700 !important;
-        }
-
-        /* Toggles & Sliders */
-        [data-testid="stToggle"] label span,
-        [data-testid="stRadio"] label span {
-            color: #ecfdf5 !important;
-        }
-
-        /* Buttons */
-        .stButton > button, .stDownloadButton > button {
-            background: linear-gradient(135deg, #10b981 0%, #0d9488 100%) !important;
-            color: #04110c !important;
-            border: none !important;
-            font-weight: 700 !important;
-            border-radius: 12px !important;
-        }
-
-        /* Artifacts status lines in sidebar */
-        [data-testid="stSidebar"] code {
-            background: #162e25 !important;
-            color: #6ee7b7 !important;
-            padding: 2px 6px !important;
-            border-radius: 6px !important;
-        }
-
-        /* Keep tabs clear & clickable */
-        .stTabs [data-baseweb="tab"] {
-            opacity: 1 !important;
-            border: 1px solid #2b4f42 !important;
-        }
-        .stTabs [aria-selected="true"] {
-            background: #10b981 !important;
-            color: #04110c !important;
-            border-color: #34d399 !important;
-        }
-    </style>
-""", unsafe_allow_html=True)
-
-st.markdown("""
-    <style id="light-buttons-override">
-        /* Very light contrasting controls on dark botanical canvas */
-        .stButton > button,
-        .stDownloadButton > button,
-        [data-testid="stFileUploaderDropzone"] button,
-        [data-testid="stBaseButton-secondary"],
-        [data-testid="stBaseButton-primary"] {
-            background: #f0fdf4 !important;
-            background-image: linear-gradient(180deg, #ffffff 0%, #dcfce7 100%) !important;
-            color: #052e16 !important;
-            border: 1.5px solid #86efac !important;
-            font-weight: 800 !important;
-            border-radius: 12px !important;
-            box-shadow: 0 4px 14px rgba(220, 252, 231, 0.22) !important;
-        }
-        .stButton > button:hover,
-        .stDownloadButton > button:hover,
-        [data-testid="stFileUploaderDropzone"] button:hover {
-            background: #ffffff !important;
-            color: #02180c !important;
-            border-color: #bbf7d0 !important;
-            transform: translateY(-1px);
-        }
-        .stButton > button *,
-        .stDownloadButton > button *,
-        [data-testid="stFileUploaderDropzone"] button * {
-            color: #052e16 !important;
-        }
-
-        /* Active tab & radio/toggle highlights */
-        .stTabs [aria-selected="true"] {
-            background: #ecfdf5 !important;
-            color: #052e16 !important;
-            border-color: #a7f3d0 !important;
-        }
-        [data-baseweb="select"] > div {
-            background-color: #eefaf3 !important;
-            color: #052e16 !important;
-            border-color: #86efac !important;
-        }
-        [data-baseweb="select"] span,
-        [data-baseweb="select"] input {
-            color: #052e16 !important;
-        }
-        [data-baseweb="select"] svg {
-            fill: #052e16 !important;
-        }
-    </style>
-""", unsafe_allow_html=True)
-
-st.markdown("""
-    <style id="black-selects-and-tabs">
-        /* Compute Device & Model Architecture selects + dropdown list -> solid black */
-        [data-testid="stSidebar"] [data-baseweb="select"] > div,
-        [data-testid="stSidebar"] [data-baseweb="select"] > div > div,
-        [data-testid="stSidebar"] [data-baseweb="select"] input,
-        [data-testid="stSidebar"] [data-baseweb="select"] span,
-        div[data-baseweb="popover"] > div,
-        div[role="listbox"],
-        ul[role="listbox"],
-        ul[role="listbox"] li {
-            background: #050807 !important;
-            background-color: #050807 !important;
-            color: #f8fafc !important;
-            border-color: #334155 !important;
-        }
-        [data-testid="stSidebar"] [data-baseweb="select"] svg,
-        div[data-baseweb="popover"] svg {
-            fill: #f8fafc !important;
-            color: #f8fafc !important;
-        }
-        ul[role="listbox"] li[aria-selected="true"],
-        ul[role="listbox"] li:hover {
-            background: #14261f !important;
-            color: #6ee7b7 !important;
-        }
-
-        /* Main tabs bar & inactive tabs -> solid black */
-        .stTabs [data-baseweb="tab-list"] {
-            background: #050807 !important;
-            border: 1px solid #263830 !important;
-        }
-        .stTabs [data-baseweb="tab"] {
-            background: #050807 !important;
-            color: #e2e8f0 !important;
-            border: 1px solid #263830 !important;
-            opacity: 1 !important;
-        }
-        .stTabs [data-baseweb="tab"] * {
-            color: #e2e8f0 !important;
-        }
-
-        /* Active tab -> crisp black with emerald accent */
-        .stTabs [aria-selected="true"] {
-            background: #09120e !important;
-            background-image: none !important;
-            color: #ffffff !important;
-            border: 1.5px solid #34d399 !important;
-            box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.25) !important;
-        }
-        .stTabs [aria-selected="true"] * {
-            color: #ffffff !important;
-        }
-    </style>
-    """, unsafe_allow_html=True)
-
-st.markdown("""
-    <style id="full-screen-theme-override">
-        /* Full-screen light editorial canvas */
-        .stApp,
-        [data-testid="stAppViewContainer"],
-        [data-testid="stHeader"],
-        .main {
-            background: radial-gradient(circle at 85% 8%, #dff3e8 0%, #f3f6f4 45%, #eef2f0 100%) !important;
-            color: #0f172a !important;
-        }
-
+        /* Sidebar */
         [data-testid="stSidebar"] {
-            background: #f8faf9 !important;
-            border-inline-end: 1px solid #cbd5e1 !important;
+            background: #e8f1eb !important;
+            border-inline-end: 1px solid #c9ddcf !important;
         }
         [data-testid="stSidebar"] *,
         [data-testid="stSidebar"] label,
         [data-testid="stSidebar"] .stMarkdown p {
-            color: #0f172a !important;
+            color: #244b38 !important;
         }
 
-        .stMarkdown, .stMarkdown p, .stCaption, label, .stText {
-            color: #0f172a !important;
+        /* General text */
+        .stMarkdown, .stMarkdown p, .stCaption, label, .stText,
+        [data-testid="stMarkdownContainer"] {
+            color: #294638 !important;
+        }
+        h1, h2, h3, h4 {
+            color: #173d2b !important;
         }
 
-        /* Hero banner */
+        /* Header and metric / diagnosis cards */
         .hero-glass {
-            background: linear-gradient(125deg, #0b3b2c 0%, #14533d 60%, #0f4c5c 100%) !important;
-            border: 1px solid #0f766e !important;
-            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14) !important;
+            background: linear-gradient(120deg, #145c3b 0%, #197653 58%, #247d78 100%) !important;
+            border: 1px solid #8ac7a5 !important;
+            box-shadow: 0 14px 34px rgba(24, 79, 53, 0.14) !important;
         }
-        .hero-title {
-            background: none !important;
-            -webkit-text-fill-color: #ffffff !important;
+        .hero-glass, .hero-glass * {
             color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
         }
-        .hero-sub, .hero-badge {
-            color: #ecfdf5 !important;
-        }
-
-        /* KPI & Diagnosis cards */
         .kpi-glass, .diag-card {
             background: #ffffff !important;
-            border: 1px solid #cbd5e1 !important;
-            color: #0f172a !important;
-            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06) !important;
+            border: 1px solid #d5e5da !important;
+            box-shadow: 0 5px 18px rgba(35, 78, 53, 0.06) !important;
         }
-        .kpi-lbl { color: #475569 !important; }
-        .kpi-val { color: #0f172a !important; }
-        .bar-top { color: #0f172a !important; font-weight: 700; }
-        .bar-track { background: #e2e8f0 !important; }
-        .bar-fill {
-            background: linear-gradient(90deg, #059669 0%, #0d9488 100%) !important;
+        .kpi-lbl { color: #668273 !important; }
+        .kpi-val { color: #174d32 !important; }
+        .diag-card, .diag-card * {
+            color: #234333 !important;
+            -webkit-text-fill-color: #234333 !important;
         }
 
-        /* Uploader */
+        /* Prediction confidence bars */
+        .bar-top { color: #294638 !important; }
+        .bar-track { background: #e5eee8 !important; }
+        .bar-fill {
+            background: linear-gradient(90deg, #16834f 0%, #43aa78 60%, #69b9a2 100%) !important;
+        }
+
+        /* Sidebar controls, dropdowns, and uploader */
+        [data-baseweb="select"] > div,
         [data-testid="stFileUploaderDropzone"] {
             background: #ffffff !important;
-            border: 1.5px dashed #0f766e !important;
+            border: 1px solid #b8d4c2 !important;
+            color: #214632 !important;
         }
         [data-testid="stFileUploaderDropzone"] * {
-            color: #0f172a !important;
+            color: #315c43 !important;
         }
-
-        /* Keep Compute Device, Model Architecture & dropdowns solid black */
-        [data-testid="stSidebar"] [data-baseweb="select"] > div,
-        [data-testid="stSidebar"] [data-baseweb="select"] > div > div,
-        [data-testid="stSidebar"] [data-baseweb="select"] input,
-        [data-testid="stSidebar"] [data-baseweb="select"] span,
+        [data-testid="stSidebar"] [data-testid="stSelectbox"] label,
+        [data-testid="stSidebar"] [data-testid="stSelectbox"] label p {
+            color: #244b38 !important;
+            font-weight: 700 !important;
+        }
+        [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"],
+        [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] > div,
+        [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] > div > div {
+            background: #ffffff !important;
+            border: 1px solid #9fc8ad !important;
+            border-radius: 10px !important;
+        }
+        [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] *,
+        [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] span,
+        [data-testid="stSidebar"] [data-testid="stSelectbox"] [data-baseweb="select"] div {
+            color: #214632 !important;
+            -webkit-text-fill-color: #214632 !important;
+        }
+        div[data-baseweb="popover"],
         div[data-baseweb="popover"] > div,
-        div[role="listbox"],
-        ul[role="listbox"],
-        ul[role="listbox"] li {
-            background: #090d0c !important;
-            background-color: #090d0c !important;
-            color: #ffffff !important;
-            border-color: #334155 !important;
+        [role="listbox"],
+        [role="listbox"] li {
+            background: #ffffff !important;
+            color: #214632 !important;
+            border-color: #b8d4c2 !important;
         }
-        [data-testid="stSidebar"] [data-baseweb="select"] svg,
-        div[data-baseweb="popover"] svg {
-            fill: #ffffff !important;
-            color: #ffffff !important;
+        [role="listbox"] li:hover,
+        [role="listbox"] li[aria-selected="true"],
+        [role="listbox"] li:hover *,
+        [role="listbox"] li[aria-selected="true"] * {
+            background: #e1f1e6 !important;
+            color: #145c3b !important;
+            -webkit-text-fill-color: #145c3b !important;
+        }
+        [data-testid="stSidebar"] code {
+            background: #dceee2 !important;
+            color: #145c3b !important;
+            border: 1px solid #b6d8c1 !important;
         }
 
-        /* Keep main tabs solid black */
+        /* Tabs */
         .stTabs [data-baseweb="tab-list"] {
-            background: #090d0c !important;
-            border: 1px solid #1e293b !important;
+            background: #e8f1eb !important;
+            border: 1px solid #d1e2d6 !important;
         }
         .stTabs [data-baseweb="tab"] {
-            background: #090d0c !important;
-            color: #f8fafc !important;
-            border: 1px solid #1e293b !important;
-            opacity: 1 !important;
-        }
-        .stTabs [data-baseweb="tab"] * {
-            color: #f8fafc !important;
+            background: transparent !important;
+            color: #456653 !important;
+            border: 1px solid transparent !important;
         }
         .stTabs [aria-selected="true"] {
-            background: #111827 !important;
-            border: 1.5px solid #34d399 !important;
+            background: #176641 !important;
+            color: #ffffff !important;
+            border-color: #176641 !important;
+        }
+        .stTabs [aria-selected="true"] * {
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
         }
 
-        /* Light contrasting buttons */
-        .stButton > button,
-        .stDownloadButton > button,
-        [data-testid="stFileUploaderDropzone"] button {
-            background: linear-gradient(180deg, #ffffff 0%, #dcfce7 100%) !important;
-            color: #052e16 !important;
-            border: 1.5px solid #16a34a !important;
-            font-weight: 800 !important;
+        /* Buttons, alerts, and data tables */
+        .stButton > button, .stDownloadButton > button {
+            background: #176641 !important;
+            color: #ffffff !important;
+            border: 1px solid #176641 !important;
         }
-        .stButton > button *,
-        .stDownloadButton > button *,
-        [data-testid="stFileUploaderDropzone"] button * {
-            color: #052e16 !important;
+        .stButton > button:hover, .stDownloadButton > button:hover {
+            background: #0f5031 !important;
+            border-color: #0f5031 !important;
+            color: #ffffff !important;
         }
-
-        /* Alerts & Dataframes */
         [data-testid="stAlert"] {
-            background: #ffffff !important;
-            border: 1px solid #94a3b8 !important;
-            color: #0f172a !important;
-        }
-        [data-testid="stAlert"] * {
-            color: #0f172a !important;
+            background: #edf6ef !important;
+            border: 1px solid #c5dfcc !important;
+            color: #244b38 !important;
         }
         [data-testid="stDataFrame"] {
             background: #ffffff !important;
-            border: 1px solid #cbd5e1 !important;
-            border-radius: 12px;
+            border: 1px solid #d5e5da !important;
+            border-radius: 12px !important;
         }
     </style>
-""", unsafe_allow_html=True)
-
-st.markdown("""
-    <style id="diag-text-black-override">
-        /* Make diagnosis status, disease title, and confidence solid black */
-        .diag-card,
-        .diag-card div,
-        .diag-card b,
-        .diag-card strong,
-        .diag-healthy,
-        .diag-disease,
-        .diag-warn {
-            color: #050807 !important;
-        }
-        .diag-card .bar-top,
-        .diag-card .bar-top span {
-            color: #050807 !important;
-        }
-    </style>
-""", unsafe_allow_html=True)
+    """,
+    unsafe_allow_html=True,
+)
