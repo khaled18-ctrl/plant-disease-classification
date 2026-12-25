@@ -1,26 +1,26 @@
 {
   "Pepper__bell___Bacterial_spot": {
-    "precision": 0.6331360946745562,
-    "recall": 0.7181208053691275,
-    "f1-score": 0.6729559748427673,
-    "support": 149.0
+    "precision": 0.6566265060240963,
+    "recall": 0.7266666666666667,
+    "f1-score": 0.689873417721519,
+    "support": 150.0
   },
   "Pepper__bell___healthy": {
-    "precision": 0.6057142857142858,
-    "recall": 0.9592760180995475,
-    "f1-score": 0.7425569176882661,
+    "precision": 0.6136363636363636,
+    "recall": 0.9773755656108597,
+    "f1-score": 0.7539267015706806,
     "support": 221.0
   },
   "Potato___Early_blight": {
-    "precision": 0.6391304347826087,
+    "precision": 0.6363636363636364,
     "recall": 0.98,
-    "f1-score": 0.7736842105263158,
+    "f1-score": 0.7716535433070866,
     "support": 150.0
   },
   "Potato___Late_blight": {
-    "precision": 0.8571428571428571,
-    "recall": 0.4,
-    "f1-score": 0.5454545454545454,
+    "precision": 0.8125,
+    "recall": 0.3466666666666667,
+    "f1-score": 0.48598130841121495,
     "support": 150.0
   },
   "Potato___healthy": {
@@ -30,76 +30,76 @@
     "support": 23.0
   },
   "Tomato_Bacterial_spot": {
-    "precision": 0.7080459770114943,
-    "recall": 0.9655172413793104,
-    "f1-score": 0.8169761273209549,
+    "precision": 0.7058823529411765,
+    "recall": 0.9404388714733543,
+    "f1-score": 0.8064516129032258,
     "support": 319.0
   },
   "Tomato_Early_blight": {
-    "precision": 0.7543859649122807,
-    "recall": 0.2866666666666667,
-    "f1-score": 0.41545893719806765,
+    "precision": 0.7192982456140351,
+    "recall": 0.2733333333333333,
+    "f1-score": 0.3961352657004831,
     "support": 150.0
   },
   "Tomato_Late_blight": {
-    "precision": 0.8674698795180723,
-    "recall": 0.5017421602787456,
-    "f1-score": 0.6357615894039735,
-    "support": 287.0
+    "precision": 0.8596491228070176,
+    "recall": 0.5157894736842106,
+    "f1-score": 0.6447368421052632,
+    "support": 285.0
   },
   "Tomato_Leaf_Mold": {
-    "precision": 0.55,
-    "recall": 0.5384615384615384,
-    "f1-score": 0.5441696113074205,
+    "precision": 0.5208333333333334,
+    "recall": 0.5244755244755245,
+    "f1-score": 0.5226480836236934,
     "support": 143.0
   },
   "Tomato_Septoria_leaf_spot": {
-    "precision": 0.6416666666666667,
-    "recall": 0.5789473684210527,
-    "f1-score": 0.6086956521739131,
-    "support": 266.0
+    "precision": 0.5991561181434599,
+    "recall": 0.5358490566037736,
+    "f1-score": 0.5657370517928287,
+    "support": 265.0
   },
   "Tomato_Spider_mites_Two_spotted_spider_mite": {
-    "precision": 0.6357142857142857,
-    "recall": 0.7063492063492064,
-    "f1-score": 0.6691729323308271,
+    "precision": 0.6526717557251909,
+    "recall": 0.6785714285714286,
+    "f1-score": 0.6653696498054474,
     "support": 252.0
   },
   "Tomato__Target_Spot": {
-    "precision": 0.9019607843137255,
-    "recall": 0.4380952380952381,
-    "f1-score": 0.5897435897435898,
-    "support": 210.0
+    "precision": 0.8869565217391304,
+    "recall": 0.4834123222748815,
+    "f1-score": 0.6257668711656442,
+    "support": 211.0
   },
   "Tomato__Tomato_YellowLeaf__Curl_Virus": {
-    "precision": 0.8139963167587477,
-    "recall": 0.91701244813278,
-    "f1-score": 0.8624390243902439,
-    "support": 482.0
+    "precision": 0.8003597122302158,
+    "recall": 0.9251559251559252,
+    "f1-score": 0.8582449373191899,
+    "support": 481.0
   },
   "Tomato__Tomato_mosaic_virus": {
-    "precision": 0.8166666666666667,
-    "recall": 0.875,
-    "f1-score": 0.8448275862068966,
+    "precision": 0.8979591836734694,
+    "recall": 0.7857142857142857,
+    "f1-score": 0.8380952380952381,
     "support": 56.0
   },
   "Tomato_healthy": {
-    "precision": 0.9173228346456693,
-    "recall": 0.9789915966386554,
-    "f1-score": 0.9471544715447154,
+    "precision": 0.8830188679245283,
+    "recall": 0.9831932773109243,
+    "f1-score": 0.9304174950298211,
     "support": 238.0
   },
-  "accuracy": 0.725452196382429,
+  "accuracy": 0.7191338073691015,
   "macro avg": {
-    "precision": 0.6894902032347944,
-    "recall": 0.6562786858594579,
-    "f1-score": 0.6446034113421664,
-    "support": 3096.0
+    "precision": 0.6829941146770436,
+    "recall": 0.6451094931694557,
+    "f1-score": 0.6370025345700892,
+    "support": 3094.0
   },
   "weighted avg": {
-    "precision": 0.7415946500514589,
-    "recall": 0.725452196382429,
-    "f1-score": 0.7068087478397655,
-    "support": 3096.0
+    "precision": 0.7303821066874632,
+    "recall": 0.7191338073691015,
+    "f1-score": 0.6996541254316313,
+    "support": 3094.0
   }
 }
