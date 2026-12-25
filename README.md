@@ -10,20 +10,8 @@ Classification of 15 plant leaf classes (20,638 images from PlantVillage) using 
 | ANN | 0.6705 | 0.5725 | 0.6456 | 0.5913 | 0.5922 |
 
 ## Setup & Run
-```bash
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python -m src.split_data
-python -m src.train --model resnet18 --epochs 5 --lr 0.0003
-python -m src.evaluate --models ann cnn resnet18
-streamlit run app.py
-
-
-
-@'
-# Plant Disease Classification
-15 classes (20,638 images from PlantVillage) using ANN, CNN, and ResNet18.
-- ResNet18: Acc 0.8850 | Macro F1 0.8703
-- CNN: Acc 0.7255 | Macro F1 0.6446
-- ANN: Acc 0.6705 | Macro F1 0.5725
+- Activate `.venv` and install `requirements.txt`
+- Run `python -m src.split_data`
+- Train with `python -m src.train --model resnet18 --epochs 5 --lr 0.0003`
+- Evaluate with `python -m src.evaluate --models ann cnn resnet18`
+- Launch UI with `streamlit run app.py`
