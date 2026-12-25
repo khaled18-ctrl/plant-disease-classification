@@ -530,7 +530,7 @@ with tab1:
         )
         if uploaded is not None:
             image = Image.open(uploaded)
-            st.image(image, caption=uploaded.name, use_container_width=True)
+            st.image(image, caption=uploaded.name, width='stretch')
 
     with c_right:
         if uploaded is None:
@@ -584,15 +584,15 @@ with tab1:
                     if cam_np is not None:
                         cam_overlay = overlay_gradcam(image, cam_np)
                         g1, g2 = st.columns(2)
-                        g1.image(image, caption="Original Leaf", use_container_width=True)
-                        g2.image(cam_overlay, caption=f"Grad-CAM ? {label_map.get(best_class_for_cam, best_class_for_cam)}", use_container_width=True)
+                        g1.image(image, caption="Original Leaf", width='stretch')
+                        g2.image(cam_overlay, caption=f"Grad-CAM ? {label_map.get(best_class_for_cam, best_class_for_cam)}", width='stretch')
                     else:
                         st.caption("Grad-CAM ???? ??????? ??????? (ResNet18 / CNN) ???.")
 
                 if show_advice:
                     st.success(care_advice(condition, is_healthy, lang))
 
-                if st.button("💾 حفظ في سجل الجلسة" if lang == "ar" else "💾 Save to Session Log", use_container_width=True):
+                if st.button("💾 حفظ في سجل الجلسة" if lang == "ar" else "💾 Save to Session Log", width='stretch'):
                     st.session_state.scan_history.append(
                         {
                             "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
@@ -607,16 +607,16 @@ with tab1:
     if st.session_state.scan_history:
         st.divider()
         hist_df = pd.DataFrame(st.session_state.scan_history)
-        st.dataframe(hist_df, use_container_width=True)
+        st.dataframe(hist_df, width='stretch')
         d1, d2 = st.columns(2)
         buf_csv = io.StringIO()
         hist_df.to_csv(buf_csv, index=False)
-        d1.download_button("Download CSV", buf_csv.getvalue(), file_name="session_predictions.csv", mime="text/csv", use_container_width=True)
-        d2.download_button("Download JSON", hist_df.to_json(orient="records", indent=2), file_name="session_predictions.json", mime="application/json", use_container_width=True)
+        d1.download_button("Download CSV", buf_csv.getvalue(), file_name="session_predictions.csv", mime="text/csv", width='stretch')
+        d2.download_button("Download JSON", hist_df.to_json(orient="records", indent=2), file_name="session_predictions.json", mime="application/json", width='stretch')
 
 with tab2:
     if not metrics_df.empty:
-        st.dataframe(metrics_df.style.format("{:.4f}"), use_container_width=True)
+        st.dataframe(metrics_df.style.format("{:.4f}"), width='stretch')
     hist_df = load_history(selected_model)
     if not hist_df.empty:
         cols = [c for c in ["train_loss", "val_loss", "val_acc", "val_macro_f1"] if c in hist_df.columns]
@@ -624,7 +624,7 @@ with tab2:
             st.line_chart(hist_df[cols], height=280)
     cm_path = PLOTS_DIR / f"{selected_model}_confusion_matrix.png"
     if cm_path.exists():
-        st.image(str(cm_path), caption=f"Confusion Matrix — {selected_model}", use_container_width=True)
+        st.image(str(cm_path), caption=f"Confusion Matrix — {selected_model}", width='stretch')
 
 with tab3:
     st.markdown(
