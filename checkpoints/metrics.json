@@ -1,0 +1,23 @@
+﻿{
+  "resnet18": {
+    "label": "ResNet18",
+    "accuracy": "88.20%",
+    "macro_f1": "0.8609",
+    "weighted_f1": "0.8818",
+    "macro_recall": "0.8498"
+  },
+  "cnn": {
+    "label": "CNN",
+    "accuracy": "N/A",
+    "macro_f1": "N/A",
+    "weighted_f1": "N/A",
+    "macro_recall": "N/A"
+  },
+  "ann": {
+    "label": "ANN",
+    "accuracy": "N/A",
+    "macro_f1": "N/A",
+    "weighted_f1": "N/A",
+    "macro_recall": "N/A"
+  }
+}

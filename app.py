@@ -497,13 +497,28 @@ st.markdown("""
 
 
 k_cols = st.columns(4)
-if not metrics_df.empty and "resnet18" in metrics_df.index:
-    r = metrics_df.loc["resnet18"]
+if not metrics_df.empty and selected_model in metrics_df.index:
+    r = metrics_df.loc[selected_model]
+    short_name = MODEL_META[selected_model]["label"].split(" (")[0]
+
+    def fmt_pct(val):
+        try:
+            v = float(val)
+            return f"{v*100:.2f}%" if v <= 1.0 else f"{v:.2f}%"
+        except Exception:
+            return "N/A"
+
+    def fmt_num(val):
+        try:
+            return f"{float(val):.4f}"
+        except Exception:
+            return "N/A"
+
     kpi_items = [
-        ("ResNet18 Accuracy", f"{float(r['accuracy'])*100:.2f}%"),
-        ("Macro F1 Score", f"{float(r['macro_f1']):.4f}"),
-        ("Weighted F1", f"{float(r['weighted_f1']):.4f}"),
-        ("Macro Recall", f"{float(r['macro_recall']):.4f}"),
+        (f"{short_name} Accuracy", fmt_pct(r.get("accuracy"))),
+        ("Macro F1 Score", fmt_num(r.get("macro_f1"))),
+        ("Weighted F1", fmt_num(r.get("weighted_f1"))),
+        ("Macro Recall", fmt_num(r.get("macro_recall"))),
     ]
 else:
     kpi_items = [
